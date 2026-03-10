@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Garage</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <style>
+    :root{
+      --bg:#070b14;
+      --bg2:#0f172a;
+      --card:rgba(255,255,255,.08);
+      --card-2:rgba(255,255,255,.12);
+      --stroke:rgba(255,255,255,.14);
+      --text:#f8fafc;
+      --muted:#cbd5e1;
+      --soft:#94a3b8;
+      --blue:#7dd3fc;
+      --blue2:#60a5fa;
+      --green:#86efac;
+      --orange:#fdba74;
+      --red:#fca5a5;
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+      --radius:24px;
+      --radius-sm:18px;
+      --blur:16px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:
+      radial-gradient(circle at top left, rgba(96,165,250,.18), transparent 30%),
+      radial-gradient(circle at top right, rgba(125,211,252,.18), transparent 28%),
+      radial-gradient(circle at bottom, rgba(255,255,255,.06), transparent 30%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+      color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      min-height:100%;
+    }
+
+    a{color:inherit}
+    button,input,select,textarea{font:inherit}
+    img{max-width:100%;display:block}
+
+    .app{
+      max-width:1400px;
+      margin:0 auto;
+      padding:24px 16px 80px;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:1.3fr .9fr;
+      gap:18px;
+      margin-bottom:18px;
+    }
+
+    .glass{
+      background:linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.06));
+      border:1px solid var(--stroke);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(var(--blur));
+      -webkit-backdrop-filter:blur(var(--blur));
+    }
+
+    .hero-card{
+      padding:28px;
+      min-height:220px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-card::after{
+      content:"";
+      position:absolute;
+      inset:auto -40px -40px auto;
+      width:220px;height:220px;
+      background:radial-gradient(circle, rgba(125,211,252,.32), transparent 65%);
+      pointer-events:none;
+    }
+
+    .eyebrow{
+      font-size:12px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--blue);
+      margin-bottom:12px;
+      font-weight:700;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size:clamp(34px,6vw,64px);
+      line-height:.98;
+      letter-spacing:-.04em;
+    }
+
+    .sub{
+      margin:0;
+      color:var(--muted);
+      max-width:780px;
+      font-size:15px;
+      line-height:1.55;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:22px;
+    }
+
+    .btn{
+      border:0;
+      cursor:pointer;
+      padding:12px 16px;
+      border-radius:999px;
+      transition:.18s ease;
+      font-weight:700;
+    }
+
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+    .btn-primary{
+      color:#06111f;
+      background:linear-gradient(180deg, #e0f2fe, #7dd3fc);
+      box-shadow:0 10px 30px rgba(125,211,252,.25);
+    }
+    .btn-secondary{
+      color:var(--text);
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .btn-danger{
+      color:#250909;
+      background:linear-gradient(180deg,#fecaca,#fca5a5);
+    }
+    .btn-small{
+      padding:9px 12px;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      align-content:start;
+    }
+
+    .stat{
+      padding:18px;
+      min-height:104px;
+    }
+    .stat .label{
+      color:var(--soft);
+      font-size:13px;
+      margin-bottom:8px;
+    }
+    .stat .value{
+      font-size:30px;
+      letter-spacing:-.04em;
+      font-weight:800;
+    }
+    .stat .hint{
+      color:var(--muted);
+      font-size:12px;
+      margin-top:6px;
+    }
+
+    .toolbar{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      align-items:center;
+      margin:14px 0 18px;
+    }
+
+    .toolbar-left,.toolbar-right{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .input, .select, .textarea{
+      width:100%;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--text);
+      border-radius:16px;
+      padding:12px 14px;
+      outline:none;
+    }
+
+    .input::placeholder,.textarea::placeholder{color:#9fb0c7}
+    .textarea{min-height:110px;resize:vertical}
+    .search{
+      min-width:280px;
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+    }
+
+    .panel{
+      padding:18px;
+    }
+
+    .section-title{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      margin-bottom:14px;
+    }
+
+    .section-title h2{
+      margin:0;
+      font-size:22px;
+      letter-spacing:-.03em;
+    }
+
+    .section-title p{
+      margin:4px 0 0;
+      color:var(--soft);
+      font-size:13px;
+    }
+
+    .vehicle-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+      gap:14px;
+    }
+
+    .vehicle-card{
+      overflow:hidden;
+      cursor:pointer;
+      transition:.18s ease;
+    }
+    .vehicle-card:hover{
+      transform:translateY(-2px);
+      border-color:rgba(125,211,252,.35);
+    }
+    .vehicle-card.active{
+      outline:2px solid rgba(125,211,252,.55);
+    }
+
+    .vehicle-image{
+      aspect-ratio: 16/10;
+      background:
+        linear-gradient(135deg, rgba(125,211,252,.16), rgba(255,255,255,.03)),
+        rgba(255,255,255,.04);
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      border-bottom:1px solid rgba(255,255,255,.10);
+    }
+
+    .vehicle-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .vehicle-image .placeholder{
+      color:var(--muted);
+      font-size:14px;
+      opacity:.75;
+    }
+
+    .vehicle-body{
+      padding:16px;
+    }
+
+    .vehicle-title{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+    }
+
+    .vehicle-name{
+      font-size:22px;
+      line-height:1.05;
+      letter-spacing:-.03em;
+      margin:0 0 6px;
+    }
+
+    .chip-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:10px;
+    }
+
+    .chip{
+      padding:7px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      font-size:12px;
+      line-height:1;
+    }
+
+    .chip.alert-red{background:rgba(252,165,165,.18); color:#fee2e2; border-color:rgba(252,165,165,.25)}
+    .chip.alert-orange{background:rgba(253,186,116,.18); color:#ffedd5; border-color:rgba(253,186,116,.25)}
+    .chip.alert-green{background:rgba(134,239,172,.16); color:#dcfce7; border-color:rgba(134,239,172,.22)}
+
+    .muted{color:var(--muted)}
+    .soft{color:var(--soft)}
+    .small{font-size:13px}
+
+    .empty{
+      padding:26px;
+      text-align:center;
+      color:var(--muted);
+      border:1px dashed rgba(255,255,255,.18);
+      border-radius:20px;
+      background:rgba(255,255,255,.04);
+    }
+
+    .detail-cover{
+      aspect-ratio:16/7;
+      border-radius:22px;
+      overflow:hidden;
+      background:
+        linear-gradient(135deg, rgba(125,211,252,.18), rgba(255,255,255,.05)),
+        rgba(255,255,255,.05);
+      margin-bottom:16px;
+      display:grid;
+      place-items:center;
+      border:1px solid rgba(255,255,255,.10);
+    }
+
+    .detail-cover img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .detail-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin:14px 0 18px;
+    }
+
+    .info-tile{
+      padding:14px;
+      border-radius:20px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.09);
+    }
+
+    .info-tile .k{
+      color:var(--soft);
+      font-size:12px;
+      margin-bottom:8px;
+    }
+
+    .info-tile .v{
+      font-size:17px;
+      font-weight:700;
+      letter-spacing:-.02em;
+      word-break:break-word;
+    }
+
+    .maintenance-list{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      margin-top:14px;
+    }
+
+    .maintenance-card{
+      padding:14px;
+      border-radius:20px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+
+    .maintenance-head{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+    }
+
+    .maintenance-title{
+      margin:0 0 6px;
+      font-size:18px;
+      letter-spacing:-.02em;
+    }
+
+    .maintenance-meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:10px;
+    }
+
+    .doc-link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-top:10px;
+      color:#dbeafe;
+      text-decoration:none;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .stack{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+    }
+
+    .divider{
+      height:1px;
+      background:rgba(255,255,255,.08);
+      margin:18px 0;
+    }
+
+    .footer-note{
+      margin-top:14px;
+      color:var(--soft);
+      font-size:12px;
+      line-height:1.5;
+    }
+
+    .dialog-backdrop{
+      position:fixed;
+      inset:0;
+      background:rgba(2,6,23,.58);
+      display:none;
+      align-items:flex-end;
+      justify-content:center;
+      z-index:50;
+      padding:18px;
+    }
+
+    .dialog-backdrop.open{
+      display:flex;
+    }
+
+    .dialog{
+      width:min(860px,100%);
+      max-height:92vh;
+      overflow:auto;
+      padding:18px;
+    }
+
+    .dialog h3{
+      margin:0;
+      font-size:26px;
+      letter-spacing:-.03em;
+    }
+
+    .dialog-top{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      margin-bottom:16px;
+    }
+
+    .form-actions{
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+      margin-top:16px;
+      flex-wrap:wrap;
+    }
+
+    .pill{
+      display:inline-flex;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      color:#e2e8f0;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.07);
+    }
+
+    .danger-zone{
+      padding:14px;
+      border-radius:20px;
+      border:1px solid rgba(252,165,165,.22);
+      background:rgba(127,29,29,.18);
+    }
+
+    .hidden{display:none !important}
+
+    @media (max-width: 1080px){
+      .hero,
+      .layout{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width: 720px){
+      .grid-2,.grid-3,.detail-grid{
+        grid-template-columns:1fr;
+      }
+      .hero-card{
+        padding:22px;
+      }
+      .search{min-width:0;width:100%}
+      .toolbar{align-items:stretch}
+      .toolbar-left,.toolbar-right{width:100%}
+      .toolbar-right > *{flex:1}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="hero">
+      <div class="glass hero-card">
+        <div class="eyebrow">Garage personnel</div>
+        <h1>Mes Voitures et motos.
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="addVehicleBtnTop">Ajouter un véhicule</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="glass stat">
+          <div class="label">Véhicules</div>
+          <div class="value" id="statVehicles">0</div>
+          <div class="hint">voiture, moto, autre</div>
+        </div>
+        <div class="glass stat">
+          <div class="label">Entretiens</div>
+          <div class="value" id="statMaintenance">0</div>
+          <div class="hint">historique enregistré</div>
+        </div>
+        <div class="glass stat">
+          <div class="label">Coût total</div>
+          <div class="value" id="statCost">0 €</div>
+          <div class="hint">somme des interventions</div>
+        </div>
+        <div class="glass stat">
+          <div class="label">Alertes</div>
+          <div class="value" id="statAlerts">0</div>
+          <div class="hint">échéances à surveiller</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <input id="searchInput" class="input search" placeholder="Rechercher un véhicule, une immatriculation, une marque…" />
+      </div>
+      <div class="toolbar-right">
+        <button class="btn btn-primary" id="addVehicleBtn">Ajouter</button>
+        <button class="btn btn-secondary" id="exportBtn">Exporter JSON</button>
+        <button class="btn btn-secondary" id="importBtn">Importer JSON</button>
+      </div>
+    </div>
+
+    <section class="layout">
+      <div class="glass panel">
+        <div class="section-title">
+          <div>
+            <h2>Mes véhicules</h2>
+            <p>Un aperçu clair avec alertes d’échéance.</p>
+          </div>
+        </div>
+        <div id="vehicleGrid" class="vehicle-grid"></div>
+      </div>
+
+      <div class="glass panel">
+        <div class="section-title">
+          <div>
+            <h2>Détail du véhicule</h2>
+            <p>Fiche, documents et historique d’entretien.</p>
+          </div>
+          <div id="detailActions" class="hidden">
+            <button class="btn btn-secondary btn-small" id="editVehicleBtn">Modifier</button>
+            <button class="btn btn-primary btn-small" id="addMaintenanceBtn">Ajouter entretien</button>
+          </div>
+        </div>
+
+        <div id="vehicleDetail"></div>
+
+        <div class="footer-note">
+          Stockage local sur l’appareil. Pour transférer tes données vers un autre appareil, fais un export JSON puis un import JSON.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="dialog-backdrop" id="vehicleModalBackdrop">
+    <div class="glass dialog">
+      <div class="dialog-top">
+        <h3 id="vehicleModalTitle">Ajouter un véhicule</h3>
+        <button class="btn btn-secondary btn-small" data-close="vehicleModalBackdrop">Fermer</button>
+      </div>
+
+      <form id="vehicleForm" class="stack">
+        <input type="hidden" id="vehicleId" />
+
+        <div class="grid-3">
+          <div>
+            <label class="small soft">Type</label>
+            <select id="vType" class="select">
+              <option value="voiture">Voiture</option>
+              <option value="moto">Moto</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+          <div>
+            <label class="small soft">Marque</label>
+            <input id="vBrand" class="input" placeholder="Ex. BMW" required />
+          </div>
+          <div>
+            <label class="small soft">Modèle</label>
+            <input id="vModel" class="input" placeholder="Ex. M340i / MT-09" required />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label class="small soft">Année</label>
+            <input id="vYear" class="input" type="number" placeholder="2022" />
+          </div>
+          <div>
+            <label class="small soft">Immatriculation</label>
+            <input id="vPlate" class="input" placeholder="AB-123-CD" />
+          </div>
+          <div>
+            <label class="small soft">VIN / châssis</label>
+            <input id="vVin" class="input" placeholder="Numéro de série" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label class="small soft">Kilométrage</label>
+            <input id="vMileage" class="input" type="number" placeholder="45000" />
+          </div>
+          <div>
+            <label class="small soft">Énergie</label>
+            <input id="vFuel" class="input" placeholder="Essence / Diesel / Électrique…" />
+          </div>
+          <div>
+            <label class="small soft">Couleur</label>
+            <input id="vColor" class="input" placeholder="Noir, gris, bleu…" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="small soft">Date d’acquisition</label>
+            <input id="vPurchaseDate" class="input" type="date" />
+          </div>
+          <div>
+            <label class="small soft">Photo du véhicule</label>
+            <input id="vPhoto" class="input" type="file" accept="image/*" />
+          </div>
+        </div>
+
+        <div>
+          <label class="small soft">Notes</label>
+          <textarea id="vNotes" class="textarea" placeholder="Infos utiles, options, remarques, assurance, préparation…"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" data-close="vehicleModalBackdrop">Annuler</button>
+          <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="dialog-backdrop" id="maintenanceModalBackdrop">
+    <div class="glass dialog">
+      <div class="dialog-top">
+        <h3 id="maintenanceModalTitle">Ajouter un entretien</h3>
+        <button class="btn btn-secondary btn-small" data-close="maintenanceModalBackdrop">Fermer</button>
+      </div>
+
+      <form id="maintenanceForm" class="stack">
+        <input type="hidden" id="mVehicleId" />
+        <input type="hidden" id="mId" />
+
+        <div class="grid-2">
+          <div>
+            <label class="small soft">Titre</label>
+            <input id="mTitle" class="input" placeholder="Vidange moteur, pneus, révision…" required />
+          </div>
+          <div>
+            <label class="small soft">Catégorie</label>
+            <select id="mCategory" class="select">
+              <option value="révision">Révision</option>
+              <option value="vidange">Vidange</option>
+              <option value="pneus">Pneus</option>
+              <option value="freinage">Freinage</option>
+              <option value="transmission">Transmission</option>
+              <option value="moteur">Moteur</option>
+              <option value="batterie">Batterie</option>
+              <option value="carrosserie">Carrosserie</option>
+              <option value="contrôle technique">Contrôle technique</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label class="small soft">Date</label>
+            <input id="mDate" class="input" type="date" />
+          </div>
+          <div>
+            <label class="small soft">Kilométrage</label>
+            <input id="mMileage" class="input" type="number" placeholder="km lors de l’intervention" />
+          </div>
+          <div>
+            <label class="small soft">Coût (€)</label>
+            <input id="mCost" class="input" type="number" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="small soft">Garage / prestataire</label>
+            <input id="mProvider" class="input" placeholder="Nom du garage / concessionnaire" />
+          </div>
+          <div>
+            <label class="small soft">Référence facture</label>
+            <input id="mInvoiceRef" class="input" placeholder="Réf., n° facture, dossier…" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="small soft">Prochaine échéance (date)</label>
+            <input id="mNextDate" class="input" type="date" />
+          </div>
+          <div>
+            <label class="small soft">Prochaine échéance (km)</label>
+            <input id="mNextMileage" class="input" type="number" placeholder="ex. 60000" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="small soft">Facture / document</label>
+            <input id="mDocument" class="input" type="file" accept="image/*,application/pdf" />
+          </div>
+          <div>
+            <label class="small soft">Nom du document</label>
+            <input id="mDocumentName" class="input" placeholder="automatique si fichier choisi" />
+          </div>
+        </div>
+
+        <div>
+          <label class="small soft">Notes</label>
+          <textarea id="mNotes" class="textarea" placeholder="Pièces changées, références, viscosité huile, pneus montés, observations…"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" data-close="maintenanceModalBackdrop">Annuler</button>
+          <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "garage_v2_local_data";
+
+    const state = {
+      vehicles: [],
+      selectedVehicleId: null,
+      search: ""
+    };
+
+    const els = {
+      vehicleGrid: document.getElementById("vehicleGrid"),
+      vehicleDetail: document.getElementById("vehicleDetail"),
+      detailActions: document.getElementById("detailActions"),
+      statVehicles: document.getElementById("statVehicles"),
+      statMaintenance: document.getElementById("statMaintenance"),
+      statCost: document.getElementById("statCost"),
+      statAlerts: document.getElementById("statAlerts"),
+      searchInput: document.getElementById("searchInput"),
+      importFile: document.getElementById("importFile"),
+      vehicleModalBackdrop: document.getElementById("vehicleModalBackdrop"),
+      maintenanceModalBackdrop: document.getElementById("maintenanceModalBackdrop"),
+      vehicleForm: document.getElementById("vehicleForm"),
+      maintenanceForm: document.getElementById("maintenanceForm"),
+      vehicleModalTitle: document.getElementById("vehicleModalTitle"),
+      maintenanceModalTitle: document.getElementById("maintenanceModalTitle")
+    };
+
+    function uid() {
+      return Math.random().toString(36).slice(2) + Date.now().toString(36);
+    }
+
+    function formatCurrency(n) {
+      const value = Number(n || 0);
+      return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(value);
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return "—";
+      const d = new Date(dateStr + "T00:00:00");
+      if (Number.isNaN(d.getTime())) return dateStr;
+      return new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium" }).format(d);
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        version: 2,
+        updatedAt: new Date().toISOString(),
+        vehicles: state.vehicles
+      }));
+    }
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        state.vehicles = sampleData();
+        state.selectedVehicleId = state.vehicles[0]?.id || null;
+        saveState();
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(raw);
+        state.vehicles = Array.isArray(parsed.vehicles) ? parsed.vehicles : [];
+        state.selectedVehicleId = state.vehicles[0]?.id || null;
+      } catch {
+        state.vehicles = [];
+        state.selectedVehicleId = null;
+      }
+    }
+
+    function sampleData() {
+      const carId = uid();
+      const motoId = uid();
+      return [
+        {
+          id: carId,
+          type: "voiture",
+          brand: "BMW",
+          model: "Série 3 Touring",
+          year: "2021",
+          plate: "AB-123-CD",
+          vin: "",
+          mileage: 48200,
+          fuel: "Essence",
+          color: "Gris",
+          purchaseDate: "2023-05-12",
+          notes: "Véhicule principal. Suivi complet recommandé avec factures.",
+          photoDataUrl: "",
+          maintenance: [
+            {
+              id: uid(),
+              title: "Vidange + filtres",
+              category: "vidange",
+              date: "2025-09-14",
+              mileage: 45000,
+              cost: 289,
+              provider: "BMW Lyon",
+              invoiceRef: "FAC-2025-0914",
+              nextDate: "2026-09-14",
+              nextMileage: 60000,
+              notes: "Huile moteur + filtre à huile + filtre habitacle.",
+              documentDataUrl: "",
+              documentName: ""
+            }
+          ]
+        },
+        {
+          id: motoId,
+          type: "moto",
+          brand: "Yamaha",
+          model: "MT-09",
+          year: "2022",
+          plate: "EF-456-GH",
+          vin: "",
+          mileage: 12900,
+          fuel: "Essence",
+          color: "Bleu",
+          purchaseDate: "2022-08-20",
+          notes: "Moto loisir. Contrôle régulier du kit chaîne et des pneus.",
+          photoDataUrl: "",
+          maintenance: [
+            {
+              id: uid(),
+              title: "Remplacement pneus",
+              category: "pneus",
+              date: "2025-10-03",
+              mileage: 11800,
+              cost: 340,
+              provider: "Atelier Moto",
+              invoiceRef: "PNEUS-0310",
+              nextDate: "",
+              nextMileage: 18000,
+              notes: "Pneus route sport. Pressions à surveiller.",
+              documentDataUrl: "",
+              documentName: ""
+            }
+          ]
+        }
+      ];
+    }
+
+    function getSelectedVehicle() {
+      return state.vehicles.find(v => v.id === state.selectedVehicleId) || null;
+    }
+
+    function getVehicleAlerts(vehicle) {
+      const alerts = [];
+      const today = new Date();
+      today.setHours(0,0,0,0);
+
+      for (const item of (vehicle.maintenance || [])) {
+        if (item.nextDate) {
+          const next = new Date(item.nextDate + "T00:00:00");
+          const diffDays = Math.round((next - today) / 86400000);
+          if (diffDays < 0) {
+            alerts.push({ type: "red", text: `Échéance dépassée · ${item.title}` });
+          } else if (diffDays <= 30) {
+            alerts.push({ type: "orange", text: `Échéance proche · ${item.title}` });
+          }
+        }
+
+        const currentMileage = Number(vehicle.mileage || 0);
+        const nextMileage = Number(item.nextMileage || 0);
+        if (nextMileage > 0) {
+          if (currentMileage >= nextMileage) {
+            alerts.push({ type: "red", text: `Kilométrage dépassé · ${item.title}` });
+          } else if ((nextMileage - currentMileage) <= 1000) {
+            alerts.push({ type: "orange", text: `Bientôt à faire · ${item.title}` });
+          }
+        }
+      }
+
+      return alerts.slice(0, 3);
+    }
+
+    function renderStats() {
+      const vehicleCount = state.vehicles.length;
+      const maintenanceCount = state.vehicles.reduce((sum, v) => sum + (v.maintenance?.length || 0), 0);
+      const totalCost = state.vehicles.reduce((sum, v) => sum + (v.maintenance || []).reduce((s, m) => s + Number(m.cost || 0), 0), 0);
+      const totalAlerts = state.vehicles.reduce((sum, v) => sum + getVehicleAlerts(v).length, 0);
+
+      els.statVehicles.textContent = vehicleCount;
+      els.statMaintenance.textContent = maintenanceCount;
+      els.statCost.textContent = formatCurrency(totalCost);
+      els.statAlerts.textContent = totalAlerts;
+    }
+
+    function renderVehicleGrid() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.vehicles.filter(v => {
+        if (!q) return true;
+        const hay = [v.type, v.brand, v.model, v.year, v.plate, v.fuel, v.color, v.notes].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        els.vehicleGrid.innerHTML = `
+          <div class="empty">
+            Aucun véhicule trouvé.<br>Ajoute un véhicule ou modifie la recherche.
+          </div>
+        `;
+        return;
+      }
+
+      els.vehicleGrid.innerHTML = filtered.map(v => {
+        const alerts = getVehicleAlerts(v);
+        const isActive = v.id === state.selectedVehicleId;
+        return `
+          <article class="glass vehicle-card ${isActive ? "active" : ""}" data-vehicle-id="${v.id}">
+            <div class="vehicle-image">
+              ${
+                v.photoDataUrl
+                  ? `<img src="${v.photoDataUrl}" alt="${escapeHtml(v.brand + " " + v.model)}">`
+                  : `<div class="placeholder">Aucune photo</div>`
+              }
+            </div>
+            <div class="vehicle-body">
+              <div class="vehicle-title">
+                <div>
+                  <h3 class="vehicle-name">${escapeHtml(v.brand || "Sans marque")} ${escapeHtml(v.model || "")}</h3>
+                  <div class="small muted">${escapeHtml(v.type)} · ${escapeHtml(v.year || "année inconnue")}</div>
+                </div>
+                <span class="pill">${escapeHtml(v.plate || "sans plaque")}</span>
+              </div>
+
+              <div class="chip-row">
+                <span class="chip">${Number(v.mileage || 0).toLocaleString("fr-FR")} km</span>
+                <span class="chip">${escapeHtml(v.fuel || "—")}</span>
+                ${alerts.length ? alerts.map(a => `<span class="chip alert-${a.type}">${escapeHtml(a.text)}</span>`).join("") : `<span class="chip alert-green">Suivi OK</span>`}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-vehicle-id]").forEach(card => {
+        card.addEventListener("click", () => {
+          state.selectedVehicleId = card.getAttribute("data-vehicle-id");
+          renderAll();
+        });
+      });
+    }
+
+    function renderVehicleDetail() {
+      const v = getSelectedVehicle();
+      if (!v) {
+        els.detailActions.classList.add("hidden");
+        els.vehicleDetail.innerHTML = `
+          <div class="empty">
+            Sélectionne un véhicule pour afficher sa fiche détaillée.
+          </div>
+        `;
+        return;
+      }
+
+      els.detailActions.classList.remove("hidden");
+      const alerts = getVehicleAlerts(v);
+
+      const maintenanceSorted = [...(v.maintenance || [])].sort((a,b) => {
+        const da = a.date || "";
+        const db = b.date || "";
+        return db.localeCompare(da);
+      });
+
+      els.vehicleDetail.innerHTML = `
+        <div class="detail-cover">
+          ${
+            v.photoDataUrl
+              ? `<img src="${v.photoDataUrl}" alt="${escapeHtml(v.brand + " " + v.model)}">`
+              : `<div class="placeholder">Ajoute une photo du véhicule</div>`
+          }
+        </div>
+
+        <div class="section-title" style="margin-bottom:6px">
+          <div>
+            <h2>${escapeHtml(v.brand || "")} ${escapeHtml(v.model || "")}</h2>
+            <p>${escapeHtml(v.type)} · ${escapeHtml(v.plate || "sans immatriculation")}</p>
+          </div>
+        </div>
+
+        <div class="chip-row">
+          <span class="chip">${Number(v.mileage || 0).toLocaleString("fr-FR")} km</span>
+          <span class="chip">${escapeHtml(v.fuel || "—")}</span>
+          <span class="chip">${escapeHtml(v.color || "—")}</span>
+          ${alerts.length ? alerts.map(a => `<span class="chip alert-${a.type}">${escapeHtml(a.text)}</span>`).join("") : `<span class="chip alert-green">Aucune alerte</span>`}
+        </div>
+
+        <div class="detail-grid">
+          <div class="info-tile"><div class="k">Année</div><div class="v">${escapeHtml(v.year || "—")}</div></div>
+          <div class="info-tile"><div class="k">Immatriculation</div><div class="v">${escapeHtml(v.plate || "—")}</div></div>
+          <div class="info-tile"><div class="k">VIN / châssis</div><div class="v">${escapeHtml(v.vin || "—")}</div></div>
+          <div class="info-tile"><div class="k">Date d’acquisition</div><div class="v">${formatDate(v.purchaseDate)}</div></div>
+        </div>
+
+        <div class="info-tile">
+          <div class="k">Notes véhicule</div>
+          <div class="v" style="font-size:15px; font-weight:500; line-height:1.5">${escapeHtml(v.notes || "Aucune note.")}</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-title">
+          <div>
+            <h2>Entretien</h2>
+            <p>${maintenanceSorted.length} entrée(s) enregistrée(s)</p>
+          </div>
+        </div>
+
+        ${
+          maintenanceSorted.length
+          ? `<div class="maintenance-list">
+              ${maintenanceSorted.map(m => `
+                <article class="maintenance-card">
+                  <div class="maintenance-head">
+                    <div>
+                      <h3 class="maintenance-title">${escapeHtml(m.title || "Entretien")}</h3>
+                      <div class="small muted">${escapeHtml(m.category || "autre")} · ${formatDate(m.date)}</div>
+                    </div>
+                    <div class="pill">${formatCurrency(m.cost || 0)}</div>
+                  </div>
+
+                  <div class="maintenance-meta">
+                    <span class="chip">${Number(m.mileage || 0).toLocaleString("fr-FR")} km</span>
+                    ${m.provider ? `<span class="chip">${escapeHtml(m.provider)}</span>` : ""}
+                    ${m.invoiceRef ? `<span class="chip">${escapeHtml(m.invoiceRef)}</span>` : ""}
+                    ${m.nextDate ? `<span class="chip">Prochaine date : ${formatDate(m.nextDate)}</span>` : ""}
+                    ${m.nextMileage ? `<span class="chip">Prochain km : ${Number(m.nextMileage).toLocaleString("fr-FR")} km</span>` : ""}
+                  </div>
+
+                  ${m.notes ? `<div class="small muted" style="margin-top:12px;line-height:1.55">${escapeHtml(m.notes)}</div>` : ""}
+
+                  ${
+                    m.documentDataUrl
+                    ? `<a class="doc-link" href="${m.documentDataUrl}" target="_blank" rel="noopener">
+                        Ouvrir le document${m.documentName ? ` · ${escapeHtml(m.documentName)}` : ""}
+                      </a>`
+                    : ""
+                  }
+
+                  <div class="hero-actions" style="margin-top:12px">
+                    <button class="btn btn-secondary btn-small" data-edit-maintenance="${m.id}">Modifier</button>
+                    <button class="btn btn-danger btn-small" data-delete-maintenance="${m.id}">Supprimer</button>
+                  </div>
+                </article>
+              `).join("")}
+            </div>`
+          : `<div class="empty">Aucun entretien enregistré pour ce véhicule.</div>`
+        }
+
+        <div class="divider"></div>
+
+        <div class="danger-zone">
+          <div style="font-weight:800; margin-bottom:8px;">Zone sensible</div>
+          <div class="small muted" style="margin-bottom:12px;">Supprime complètement ce véhicule et tout son historique d’entretien.</div>
+          <button class="btn btn-danger btn-small" id="deleteVehicleBtn">Supprimer le véhicule</button>
+        </div>
+      `;
+
+      const deleteVehicleBtn = document.getElementById("deleteVehicleBtn");
+      if (deleteVehicleBtn) {
+        deleteVehicleBtn.addEventListener("click", () => {
+          if (!confirm("Supprimer ce véhicule et tout son historique ?")) return;
+          state.vehicles = state.vehicles.filter(x => x.id !== v.id);
+          state.selectedVehicleId = state.vehicles[0]?.id || null;
+          saveState();
+          renderAll();
+        });
+      }
+
+      document.querySelectorAll("[data-edit-maintenance]").forEach(btn => {
+        btn.addEventListener("click", () => openMaintenanceModal(btn.getAttribute("data-edit-maintenance")));
+      });
+
+      document.querySelectorAll("[data-delete-maintenance]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-delete-maintenance");
+          if (!confirm("Supprimer cette entrée d’entretien ?")) return;
+          const vehicle = getSelectedVehicle();
+          vehicle.maintenance = (vehicle.maintenance || []).filter(m => m.id !== id);
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderAll() {
+      renderStats();
+      renderVehicleGrid();
+      renderVehicleDetail();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
+    });
+
+    document.querySelectorAll(".dialog-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function openVehicleModal(id = null) {
+      els.vehicleForm.reset();
+      document.getElementById("vehicleId").value = "";
+      els.vehicleModalTitle.textContent = id ? "Modifier le véhicule" : "Ajouter un véhicule";
+
+      if (id) {
+        const v = state.vehicles.find(x => x.id === id);
+        if (!v) return;
+        document.getElementById("vehicleId").value = v.id;
+        document.getElementById("vType").value = v.type || "voiture";
+        document.getElementById("vBrand").value = v.brand || "";
+        document.getElementById("vModel").value = v.model || "";
+        document.getElementById("vYear").value = v.year || "";
+        document.getElementById("vPlate").value = v.plate || "";
+        document.getElementById("vVin").value = v.vin || "";
+        document.getElementById("vMileage").value = v.mileage || "";
+        document.getElementById("vFuel").value = v.fuel || "";
+        document.getElementById("vColor").value = v.color || "";
+        document.getElementById("vPurchaseDate").value = v.purchaseDate || "";
+        document.getElementById("vNotes").value = v.notes || "";
+      }
+
+      openModal("vehicleModalBackdrop");
+    }
+
+    async function handleVehicleSubmit(e) {
+      e.preventDefault();
+
+      const id = document.getElementById("vehicleId").value || uid();
+      const photoFile = document.getElementById("vPhoto").files[0];
+      const existing = state.vehicles.find(v => v.id === id);
+
+      let photoDataUrl = existing?.photoDataUrl || "";
+      if (photoFile) {
+        photoDataUrl = await fileToDataUrl(photoFile);
+      }
+
+      const vehicle = {
+        id,
+        type: document.getElementById("vType").value,
+        brand: document.getElementById("vBrand").value.trim(),
+        model: document.getElementById("vModel").value.trim(),
+        year: document.getElementById("vYear").value.trim(),
+        plate: document.getElementById("vPlate").value.trim(),
+        vin: document.getElementById("vVin").value.trim(),
+        mileage: Number(document.getElementById("vMileage").value || 0),
+        fuel: document.getElementById("vFuel").value.trim(),
+        color: document.getElementById("vColor").value.trim(),
+        purchaseDate: document.getElementById("vPurchaseDate").value,
+        notes: document.getElementById("vNotes").value.trim(),
+        photoDataUrl,
+        maintenance: existing?.maintenance || []
+      };
+
+      if (existing) {
+        const i = state.vehicles.findIndex(v => v.id === id);
+        state.vehicles[i] = vehicle;
+      } else {
+        state.vehicles.unshift(vehicle);
+      }
+
+      state.selectedVehicleId = id;
+      saveState();
+      closeModal("vehicleModalBackdrop");
+      renderAll();
+    }
+
+    function openMaintenanceModal(maintenanceId = null) {
+      const vehicle = getSelectedVehicle();
+      if (!vehicle) return;
+
+      els.maintenanceForm.reset();
+      document.getElementById("mVehicleId").value = vehicle.id;
+      document.getElementById("mId").value = "";
+      els.maintenanceModalTitle.textContent = maintenanceId ? "Modifier l’entretien" : "Ajouter un entretien";
+
+      if (maintenanceId) {
+        const m = (vehicle.maintenance || []).find(x => x.id === maintenanceId);
+        if (!m) return;
+        document.getElementById("mId").value = m.id;
+        document.getElementById("mTitle").value = m.title || "";
+        document.getElementById("mCategory").value = m.category || "autre";
+        document.getElementById("mDate").value = m.date || "";
+        document.getElementById("mMileage").value = m.mileage || "";
+        document.getElementById("mCost").value = m.cost || "";
+        document.getElementById("mProvider").value = m.provider || "";
+        document.getElementById("mInvoiceRef").value = m.invoiceRef || "";
+        document.getElementById("mNextDate").value = m.nextDate || "";
+        document.getElementById("mNextMileage").value = m.nextMileage || "";
+        document.getElementById("mDocumentName").value = m.documentName || "";
+        document.getElementById("mNotes").value = m.notes || "";
+      }
+
+      openModal("maintenanceModalBackdrop");
+    }
+
+    async function handleMaintenanceSubmit(e) {
+      e.preventDefault();
+
+      const vehicleId = document.getElementById("mVehicleId").value;
+      const vehicle = state.vehicles.find(v => v.id === vehicleId);
+      if (!vehicle) return;
+
+      const id = document.getElementById("mId").value || uid();
+      const existing = (vehicle.maintenance || []).find(m => m.id === id);
+      const file = document.getElementById("mDocument").files[0];
+
+      let documentDataUrl = existing?.documentDataUrl || "";
+      let documentName = document.getElementById("mDocumentName").value.trim() || existing?.documentName || "";
+
+      if (file) {
+        documentDataUrl = await fileToDataUrl(file);
+        documentName = documentName || file.name;
+      }
+
+      const item = {
+        id,
+        title: document.getElementById("mTitle").value.trim(),
+        category: document.getElementById("mCategory").value,
+        date: document.getElementById("mDate").value,
+        mileage: Number(document.getElementById("mMileage").value || 0),
+        cost: Number(document.getElementById("mCost").value || 0),
+        provider: document.getElementById("mProvider").value.trim(),
+        invoiceRef: document.getElementById("mInvoiceRef").value.trim(),
+        nextDate: document.getElementById("mNextDate").value,
+        nextMileage: Number(document.getElementById("mNextMileage").value || 0),
+        notes: document.getElementById("mNotes").value.trim(),
+        documentDataUrl,
+        documentName
+      };
+
+      vehicle.maintenance = vehicle.maintenance || [];
+      const idx = vehicle.maintenance.findIndex(m => m.id === id);
+      if (idx >= 0) {
+        vehicle.maintenance[idx] = item;
+      } else {
+        vehicle.maintenance.unshift(item);
+      }
+
+      saveState();
+      closeModal("maintenanceModalBackdrop");
+      renderAll();
+    }
+
+    function exportJson() {
+      const payload = {
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        app: "garage-v2",
+        vehicles: state.vehicles
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const stamp = new Date().toISOString().slice(0,19).replaceAll(":","-");
+      a.href = url;
+      a.download = `garage-export-${stamp}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJsonFile(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed.vehicles)) {
+            alert("Fichier JSON invalide.");
+            return;
+          }
+
+          if (!confirm("Importer ce fichier et remplacer les données locales actuelles ?")) return;
+
+          state.vehicles = parsed.vehicles;
+          state.selectedVehicleId = state.vehicles[0]?.id || null;
+          saveState();
+          renderAll();
+          alert("Import terminé.");
+        } catch {
+          alert("Impossible de lire ce fichier JSON.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function bindEvents() {
+      document.getElementById("addVehicleBtn").addEventListener("click", () => openVehicleModal());
+      document.getElementById("addVehicleBtnTop").addEventListener("click", () => openVehicleModal());
+
+      document.getElementById("editVehicleBtn").addEventListener("click", () => {
+        const v = getSelectedVehicle();
+        if (v) openVehicleModal(v.id);
+      });
+
+      document.getElementById("addMaintenanceBtn").addEventListener("click", () => openMaintenanceModal());
+
+      document.getElementById("exportBtn").addEventListener("click", exportJson);
+      document.getElementById("exportBtnTop").addEventListener("click", exportJson);
+
+      const triggerImport = () => els.importFile.click();
+      document.getElementById("importBtn").addEventListener("click", triggerImport);
+      document.getElementById("importBtnTop").addEventListener("click", triggerImport);
+
+      els.importFile.addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (file) importJsonFile(file);
+        e.target.value = "";
+      });
+
+      els.searchInput.addEventListener("input", e => {
+        state.search = e.target.value || "";
+        renderVehicleGrid();
+      });
+
+      els.vehicleForm.addEventListener("submit", handleVehicleSubmit);
+      els.maintenanceForm.addEventListener("submit", handleMaintenanceSubmit);
+    }
+
+    function init() {
+      loadState();
+      bindEvents();
+      renderAll();
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
