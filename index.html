@@ -1401,38 +1401,37 @@
     }
 
     function bindEvents() {
-      document.getElementById("addVehicleBtn").addEventListener("click", () => openVehicleModal());
-      document.getElementById("addVehicleBtnTop").addEventListener("click", () => openVehicleModal());
+  els.vehicleForm?.addEventListener("submit", handleVehicleSubmit);
+  els.maintenanceForm?.addEventListener("submit", handleMaintenanceSubmit);
 
-      document.getElementById("editVehicleBtn").addEventListener("click", () => {
-        const v = getSelectedVehicle();
-        if (v) openVehicleModal(v.id);
-      });
+  document.getElementById("addVehicleBtn")?.addEventListener("click", () => openVehicleModal());
+  document.getElementById("addVehicleBtnTop")?.addEventListener("click", () => openVehicleModal());
 
-      document.getElementById("addMaintenanceBtn").addEventListener("click", () => openMaintenanceModal());
+  document.getElementById("editVehicleBtn")?.addEventListener("click", () => {
+    const v = getSelectedVehicle();
+    if (v) openVehicleModal(v.id);
+  });
 
-      document.getElementById("exportBtn").addEventListener("click", exportJson);
-      document.getElementById("exportBtnTop").addEventListener("click", exportJson);
+  document.getElementById("addMaintenanceBtn")?.addEventListener("click", () => openMaintenanceModal());
 
-      const triggerImport = () => els.importFile.click();
-      document.getElementById("importBtn").addEventListener("click", triggerImport);
-      document.getElementById("importBtnTop").addEventListener("click", triggerImport);
+  document.getElementById("exportBtn")?.addEventListener("click", exportJson);
+  document.getElementById("exportBtnTop")?.addEventListener("click", exportJson);
 
-      els.importFile.addEventListener("change", e => {
-        const file = e.target.files[0];
-        if (file) importJsonFile(file);
-        e.target.value = "";
-      });
+  const triggerImport = () => els.importFile?.click();
+  document.getElementById("importBtn")?.addEventListener("click", triggerImport);
+  document.getElementById("importBtnTop")?.addEventListener("click", triggerImport);
 
-      els.searchInput.addEventListener("input", e => {
-        state.search = e.target.value || "";
-        renderVehicleGrid();
-      });
+  els.importFile?.addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (file) importJsonFile(file);
+    e.target.value = "";
+  });
 
-      els.vehicleForm.addEventListener("submit", handleVehicleSubmit);
-      els.maintenanceForm.addEventListener("submit", handleMaintenanceSubmit);
-    }
-
+  els.searchInput?.addEventListener("input", e => {
+    state.search = e.target.value || "";
+    renderVehicleGrid();
+  });
+}
     function init() {
       loadState();
       bindEvents();
